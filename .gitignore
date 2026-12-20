@@ -2,3 +2,5 @@ config.php
 .env
 .env.*
 !.env.example
+config_online.php
+*.zip

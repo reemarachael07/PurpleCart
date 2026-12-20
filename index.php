@@ -1,12 +1,18 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>My E-Commerce Website</title>
-</head>
-<body>
 
-    <h1>Welcome to My E-Commerce Website!</h1>
-    <p>My online store is coming soon.</p>
+<?php
+session_start();
 
-</body>
-</html>
+if (isset($_SESSION['user_id'])) {
+
+    if (isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'admin') {
+        header("Location: admin.php");
+    } else {
+        header("Location: dashboard.php");
+    }
+
+} else {
+    header("Location: login.php");
+}
+
+exit();
+?>
